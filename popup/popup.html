@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="header-logo">💼</div>
+        <div>
+          <h1 class="header-title">Job Hunter</h1>
+          <p class="header-sub">Your career companion</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-dashboard" id="btn-open-dashboard" title="Open Full Dashboard">↗ Full Screen</button>
+        <div class="header-badge" id="total-badge">0 apps</div>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-lbl">Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent" id="stat-week">0</div>
+        <div class="stat-lbl">This Week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num green" id="stat-interview">0</div>
+        <div class="stat-lbl">Interviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num orange" id="stat-offer">0</div>
+        <div class="stat-lbl">Offers</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="tracker" id="tab-tracker">📋 Tracker</button>
+      <button class="tab" data-tab="portals" id="tab-portals">🌐 Portals</button>
+    </div>
+
+    <!-- ──────────── Tracker Tab ──────────── -->
+    <div class="tab-content active" id="tab-content-tracker">
+      <div class="section-header">
+        <span>Recent Applications</span>
+        <button class="btn-ghost" id="btn-add-manual">+ Add</button>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="Applied">Applied</button>
+        <button class="filter-btn" data-filter="Interview">Interview</button>
+        <button class="filter-btn" data-filter="Offer">Offer</button>
+        <button class="filter-btn" data-filter="Rejected">Rejected</button>
+      </div>
+
+      <div class="app-list" id="app-list">
+        <div class="empty-state" id="empty-apps">
+          <div class="empty-icon">🚀</div>
+          <p>No applications yet.<br>Visit a job portal to start tracking!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────── Portals Tab ──────────── -->
+    <div class="tab-content" id="tab-content-portals">
+      <div class="section-header"><span>Supported Portals</span></div>
+      <div class="portal-grid" id="portal-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Add Application Modal ── -->
+  <div class="modal-overlay hidden" id="modal-app">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Add Application</span>
+        <button class="modal-close" id="close-modal-app">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Job Title *</label>
+        <input class="form-input" id="inp-job-title" placeholder="e.g. Software Engineer" />
+        <label class="form-label">Company *</label>
+        <input class="form-input" id="inp-company" placeholder="e.g. Google" />
+        <label class="form-label">Portal</label>
+        <select class="form-input" id="inp-portal">
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Indeed">Indeed</option>
+          <option value="Naukri">Naukri</option>
+          <option value="Glassdoor">Glassdoor</option>
+          <option value="Internshala">Internshala</option>
+          <option value="Wellfound">Wellfound</option>
+          <option value="Monster">Monster</option>
+          <option value="Shine">Shine</option>
+          <option value="Instahyre">Instahyre</option>
+          <option value="Foundit">Foundit</option>
+          <option value="Other">Other</option>
+        </select>
+        <label class="form-label">Job URL</label>
+        <input class="form-input" id="inp-url" placeholder="https://..." />
+        <label class="form-label">Notes</label>
+        <textarea class="form-input" id="inp-notes" rows="2" placeholder="Any notes..."></textarea>
+        <button class="btn-primary" id="btn-save-app">Save Application</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
